@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الدورة الدموية | نشاط تفاعلي بالمطابقة</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{font-family:"Tajawal",sans-serif}
+    .glass{background:rgba(255,255,255,.75); backdrop-filter: blur(10px)}
+    .drag{touch-action:none; user-select:none}
+    .dropzone.good{outline:3px solid #16a34a}
+    .dropzone.bad{outline:3px solid #dc2626}
+    .badge{
+      background: linear-gradient(135deg,#a855f7,#c084fc);
+      color:#fff; border-radius:9999px; padding:.35rem .75rem; font-weight:800
+    }
+    .confetti{
+      position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50;
+    }
+    .confetti i{
+      position:absolute; top:-10px; width:10px; height:16px; opacity:.9;
+      animation: fall 1.3s linear forwards;
+      border-radius:3px;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(420deg); opacity:1 } }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-violet-50 via-fuchsia-50 to-indigo-50 text-slate-800">
+  <div id="confetti" class="confetti hidden"></div>
+
+  <header class="max-w-6xl mx-auto px-4 pt-8 pb-4">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-2 mb-2">
+          <span class="badge">علوم</span>
+          <span class="badge" style="background:linear-gradient(135deg,#0ea5e9,#22c55e)">تفاعلي</span>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-black text-violet-900">الدورة الدموية 🫀</h1>
+        <p class="mt-2 text-slate-700 font-semibold">
+          تعلّم/ي الأجزاء والوظائف من خلال صور مطابقة + ألعاب بسيطة.
+        </p>
+      </div>
+
+      <div class="glass rounded-2xl p-4 border border-violet-100 shadow-sm flex flex-wrap gap-3 items-center">
+        <div class="text-sm font-bold text-slate-700">النتيجة:</div>
+        <div class="text-xl font-black text-violet-700"><span id="score">0</span> ⭐</div>
+        <button id="resetBtn" class="px-4 py-2 rounded-xl bg-violet-600 text-white font-extrabold hover:bg-violet-700 transition">
+          إعادة النشاط
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-10 space-y-8">
+
+    <!-- صور مرجعية -->
+    <section class="grid md:grid-cols-3 gap-4">
+      <div class="glass rounded-3xl border border-violet-100 shadow-sm p-4">
+        <h2 class="font-black text-violet-900 text-lg mb-2">صورة الجهاز الدوري (مرجع)</h2>
+        <img class="w-full rounded-2xl border border-violet-100"
+          alt="مخطط الجهاز الدوري"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Circulatory_System_en.svg">
+        <p class="text-xs text-slate-600 mt-2">ملاحظة: الأحمر غالبًا يمثل دمًا غنيًا بالأكسجين، والأزرق أقل أكسجينًا.</p>
+      </div>
+
+      <div class="glass rounded-3xl border border-violet-100 shadow-sm p-4">
+        <h2 class="font-black text-violet-900 text-lg mb-2">صورة القلب (مرجع)</h2>
+        <img class="w-full rounded-2xl border border-violet-100"
+          alt="مخطط القلب"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Heart_diagram-en.svg">
+        <p class="text-xs text-slate-600 mt-2">ركّزي على: الأذينين، البطينين، الشريان الأورطي، الشريان الرئوي.</p>
+      </div>
+
+      <div class="glass rounded-3xl border border-violet-100 shadow-sm p-4">
+        <h2 class="font-black text-violet-900 text-lg mb-2">أنواع الأوعية (مرجع)</h2>
+        <img class="w-full rounded-2xl border border-violet-100"
+          alt="الشرايين والأوردة والشعيرات"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Blood_vessels-en.svg">
+        <p class="text-xs text-slate-600 mt-2">الشرايين ⟵ تخرج من القلب، الأوردة ⟵ تعود للقلب، الشعيرات ⟵ تبادل.</p>
+      </div>
+    </section>
+
+    <!-- نشاط المطابقة -->
+    <section class="glass rounded-3xl border border-violet-100 shadow-sm p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-black text-violet-900">١) نشاط المطابقة (اسحب/ي البطاقة إلى الصورة المناسبة)</h2>
+          <p class="text-slate-700 font-semibold mt-1">اسحبي الاسم إلى صورة الجزء/الوظيفة المطابقة له.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm">تعزيز فوري ✅</span>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-sm">محاولة أخرى 🔁</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-5 mt-5">
+        <!-- البطاقات -->
+        <div class="rounded-3xl bg-white/70 border border-violet-100 p-4">
+          <h3 class="font-black text-violet-900 mb-3">البطاقات</h3>
+          <div id="cards" class="grid sm:grid-cols-2 gap-3">
+            <!-- تُحقن بالـ JS -->
+          </div>
+          <p class="text-xs text-slate-600 mt-3">💡 تلميح: القلب = المضخّة، الشرايين = تخرج من القلب، الأوردة = تعود للقلب، الشعيرات = تبادل.</p>
+        </div>
+
+        <!-- مناطق الإسقاط -->
+        <div class="rounded-3xl bg-white/70 border border-violet-100 p-4">
+          <h3 class="font-black text-violet-900 mb-3">الصور (اسقطي البطاقة هنا)</h3>
+          <div id="zones" class="grid sm:grid-cols-2 gap-3">
+            <!-- تُحقن بالـ JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لعبة مسار الدم -->
+    <section class="glass rounded-3xl border border-violet-100 shadow-sm p-5">
+      <h2 class="text-2xl font-black text-violet-900">٢) لعبة مسار الدم (رتّبي الخطوات)</h2>
+      <p class="text-slate-700 font-semibold mt-1">
+        رتّبي المسار الصحيح لسير الدم: من القلب → الرئتين → القلب → الجسم → العودة للقلب.
+      </p>
+
+      <div class="grid lg:grid-cols-2 gap-5 mt-5">
+        <div class="rounded-3xl bg-white/70 border border-violet-100 p-4">
+          <h3 class="font-black text-violet-900 mb-3">بطاقات المسار</h3>
+          <div id="pathBank" class="flex flex-wrap gap-2"></div>
+
+          <div class="mt-4 flex gap-2">
+            <button id="checkPath" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 transition">
+              تحقق ✅
+            </button>
+            <button id="resetPath" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 font-extrabold hover:bg-slate-300 transition">
+              إعادة ترتيب 🔁
+            </button>
+          </div>
+
+          <div id="pathMsg" class="mt-3 font-extrabold"></div>
+        </div>
+
+        <div class="rounded-3xl bg-white/70 border border-violet-100 p-4">
+          <h3 class="font-black text-violet-900 mb-3">ضع/ي البطاقات بالترتيب هنا</h3>
+          <div id="pathSlots" class="grid grid-cols-1 gap-2"></div>
+          <p class="text-xs text-slate-600 mt-3">اسحبي بطاقة فوق مكانها أو اضغطي عليها لإضافتها.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- اختبار سريع -->
+    <section class="glass rounded-3xl border border-violet-100 shadow-sm p-5">
+      <h2 class="text-2xl font-black text-violet-900">٣) اختبار سريع (اختيار من متعدد)</h2>
+      <div id="quiz" class="mt-4 grid gap-4"></div>
+      <button id="submitQuiz" class="mt-4 px-5 py-2 rounded-xl bg-violet-600 text-white font-extrabold hover:bg-violet-700 transition">
+        إنهاء الاختبار 🎯
+      </button>
+      <div id="quizMsg" class="mt-3 font-extrabold"></div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-600 pb-6">
+      مصادر الصور: ويكيميديا كومنز (روابط مباشرة داخل الكود). :contentReference[oaicite:1]{index=1}
+    </footer>
+
+  </main>
+
+<script>
+  // ===== أدوات مساعدة =====
+  const $ = (id)=>document.getElementById(id);
+  const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+
+  let score = 0;
+  const addScore = (n)=>{
+    score += n;
+    $("score").textContent = score;
+  };
+
+  function confettiBurst(){
+    const wrap = $("confetti");
+    wrap.innerHTML = "";
+    wrap.classList.remove("hidden");
+    const W = window.innerWidth;
+    for(let i=0;i<70;i++){
+      const p = document.createElement("i");
+      p.style.left = Math.random()*W + "px";
+      p.style.background = `hsl(${Math.random()*360},90%,60%)`;
+      p.style.transform = `rotate(${Math.random()*360}deg)`;
+      p.style.animationDuration = (0.9 + Math.random()*0.9) + "s";
+      p.style.width = (8 + Math.random()*8) + "px";
+      p.style.height = (10 + Math.random()*16) + "px";
+      wrap.appendChild(p);
+    }
+    setTimeout(()=>wrap.classList.add("hidden"), 1600);
+  }
+
+  // ===== 1) نشاط المطابقة =====
+  // صور صغيرة (مطابقة) — من نفس الفكرة (قلب/شريان/وريد/شعيرات/رئتين)
+  // نستخدم SVG/أيقونات بسيطة "صور" لضمان وضوحها عند جميع الأجهزة.
+  const matchItems = [
+    {
+      id:"heart",
+      name:"القلب",
+      desc:"مضخة تدفع الدم إلى جميع أجزاء الجسم.",
+      img:`data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+          <rect width="600" height="380" rx="28" fill="#fff"/>
+          <path d="M300 310 C 160 220, 80 150, 150 95 C 205 55, 260 85, 300 130
+                   C 340 85, 395 55, 450 95 C 520 150, 440 220, 300 310 Z"
+                fill="#ef4444" stroke="#7f1d1d" stroke-width="10"/>
+          <text x="300" y="60" text-anchor="middle" font-size="42" font-weight="900" fill="#4c1d95">صورة القلب</text>
+        </svg>
+      `)}`
+    },
+    {
+      id:"artery",
+      name:"الشرايين",
+      desc:"أوعية تحمل الدم من القلب إلى الجسم (غالبًا غني بالأكسجين).",
+      img:`data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+          <rect width="600" height="380" rx="28" fill="#fff"/>
+          <path d="M80 240 C 160 120, 260 120, 340 190 C 420 260, 520 260, 560 140"
+                fill="none" stroke="#ef4444" stroke-width="26" stroke-linecap="round"/>
+          <circle cx="80" cy="240" r="18" fill="#7f1d1d"/>
+          <circle cx="560" cy="140" r="18" fill="#7f1d1d"/>
+          <text x="300" y="70" text-anchor="middle" font-size="42" font-weight="900" fill="#4c1d95">صورة الشريان</text>
+        </svg>
+      `)}`
+    },
+    {
+      id:"vein",
+      name:"الأوردة",
+      desc:"أوعية تعيد الدم من الجسم إلى القلب (غالبًا أقل أكسجينًا).",
+      img:`data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+          <rect width="600" height="380" rx="28" fill="#fff"/>
+          <path d="M80 140 C 160 260, 260 260, 340 190 C 420 120, 520 120, 560 240"
+                fill="none" stroke="#3b82f6" stroke-width="26" stroke-linecap="round"/>
+          <circle cx="80" cy="140" r="18" fill="#1e3a8a"/>
+          <circle cx="560" cy="240" r="18" fill="#1e3a8a"/>
+          <text x="300" y="70" text-anchor="middle" font-size="42" font-weight="900" fill="#4c1d95">صورة الوريد</text>
+        </svg>
+      `)}`
+    },
+    {
+      id:"capillaries",
+      name:"الشعيرات الدموية",
+      desc:"شبكة دقيقة جدًا لتبادل الأكسجين والغذاء مع الخلايا.",
+      img:`data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+          <rect width="600" height="380" rx="28" fill="#fff"/>
+          <g stroke="#a855f7" stroke-width="10" stroke-linecap="round" fill="none">
+            <path d="M120 210 L 200 150 L 280 210 L 360 150 L 440 210 L 520 150"/>
+            <path d="M120 170 L 200 230 L 280 170 L 360 230 L 440 170 L 520 230"/>
+            <path d="M160 120 L 160 300"/>
+            <path d="M300 120 L 300 300"/>
+            <path d="M440 120 L 440 300"/>
+          </g>
+          <text x="300" y="70" text-anchor="middle" font-size="40" font-weight="900" fill="#4c1d95">صورة الشعيرات</text>
+        </svg>
+      `)}`
+    },
+    {
+      id:"lungs",
+      name:"الرئتان",
+      desc:"يتم فيهما تبادل الغازات: يأخذ الدم الأكسجين ويطرح ثاني أكسيد الكربون.",
+      img:`data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380">
+          <rect width="600" height="380" rx="28" fill="#fff"/>
+          <path d="M290 95 v70" stroke="#111827" stroke-width="18" stroke-linecap="round"/>
+          <path d="M260 165 C 210 145, 160 165, 150 220 C 135 305, 230 330, 270 290"
+                fill="#fecaca" stroke="#7f1d1d" stroke-width="10"/>
+          <path d="M320 165 C 370 145, 420 165, 430 220 C 445 305, 350 330, 310 290"
+                fill="#fecaca" stroke="#7f1d1d" stroke-width="10"/>
+          <text x="300" y="70" text-anchor="middle" font-size="42" font-weight="900" fill="#4c1d95">صورة الرئتين</text>
+        </svg>
+      `)}`
+    }
+  ];
+
+  const zones = [
+    {id:"heart", title:"🫀 صورة القلب", hint:"مضخّة الدم"},
+    {id:"lungs", title:"🫁 صورة الرئتين", hint:"تبادل الغازات"},
+    {id:"artery", title:"🔴 صورة الشرايين", hint:"تخرج من القلب"},
+    {id:"vein", title:"🔵 صورة الأوردة", hint:"تعود للقلب"},
+    {id:"capillaries", title:"🟣 صورة الشعيرات", hint:"شبكة دقيقة"}
+  ];
+
+  function renderMatch(){
+    // cards
+    const cardsWrap = $("cards");
+    cardsWrap.innerHTML = "";
+    // shuffle
+    const items = [...matchItems].sort(()=>Math.random()-0.5);
+
+    items.forEach(it=>{
+      const card = document.createElement("div");
+      card.className = "drag rounded-2xl border border-violet-100 bg-white p-3 shadow-sm cursor-grab active:cursor-grabbing";
+      card.setAttribute("draggable","true");
+      card.dataset.id = it.id;
+      card.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-14 h-14 rounded-2xl border border-violet-100 overflow-hidden bg-white">
+            <img alt="${it.name}" src="${it.img}" class="w-full h-full object-cover"/>
+          </div>
+          <div class="flex-1">
+            <div class="font-black text-violet-900">${it.name}</div>
+            <div class="text-xs text-slate-600 font-semibold mt-1">${it.desc}</div>
+          </div>
+        </div>
+      `;
+      cardsWrap.appendChild(card);
+    });
+
+    // zones
+    const zonesWrap = $("zones");
+    zonesWrap.innerHTML = "";
+    zones.forEach(z=>{
+      const it = matchItems.find(x=>x.id===z.id);
+      const zone = document.createElement("div");
+      zone.className = "dropzone rounded-2xl border border-violet-100 bg-white p-3 shadow-sm min-h-[140px]";
+      zone.dataset.accept = z.id;
+      zone.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-black text-violet-900">${z.title}</div>
+          <div class="text-xs font-extrabold text-slate-600">${z.hint}</div>
+        </div>
+        <div class="mt-2 rounded-2xl overflow-hidden border border-violet-100 bg-white">
+          <img alt="${z.title}" src="${it.img}" class="w-full h-28 object-cover"/>
+        </div>
+        <div class="mt-2 text-sm font-extrabold text-slate-700">اسقطي البطاقة هنا</div>
+        <div class="mt-1 text-xs text-slate-500">سيظهر ✅ عند المطابقة الصحيحة</div>
+      `;
+      zonesWrap.appendChild(zone);
+    });
+
+    hookupDnD();
+  }
+
+  function hookupDnD(){
+    const drags = document.querySelectorAll(".drag[draggable='true']");
+    const dzs = document.querySelectorAll(".dropzone");
+
+    drags.forEach(el=>{
+      el.addEventListener("dragstart",(e)=>{
+        e.dataTransfer.setData("text/plain", el.dataset.id);
+        e.dataTransfer.effectAllowed = "move";
+      });
+    });
+
+    dzs.forEach(zone=>{
+      zone.addEventListener("dragover",(e)=>{
+        e.preventDefault();
+        zone.classList.remove("good","bad");
+      });
+      zone.addEventListener("drop",(e)=>{
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain");
+        const accept = zone.dataset.accept;
+
+        if(!id) return;
+
+        zone.classList.remove("good","bad");
+        if(id === accept){
+          zone.classList.add("good");
+          addScore(1);
+          // lock the matched card
+          const card = document.querySelector(`.drag[data-id="${id}"]`);
+          if(card){
+            card.setAttribute("draggable","false");
+            card.classList.add("opacity-60","cursor-not-allowed");
+            card.querySelector(".font-black").textContent = card.querySelector(".font-black").textContent + " ✅";
+          }
+          zone.querySelector(".text-sm")?.remove?.();
+          const ok = document.createElement("div");
+          ok.className = "mt-2 font-black text-emerald-700";
+          ok.textContent = "مطابقة صحيحة! أحسنتِ 🌟";
+          zone.appendChild(ok);
+
+          // check if all matched
+          const remaining = [...document.querySelectorAll(".drag[draggable='true']")].length;
+          if(remaining === 0){
+            confettiBurst();
+            addScore(2);
+          }
+        }else{
+          zone.classList.add("bad");
+          addScore(0);
+          const msg = document.createElement("div");
+          msg.className = "mt-2 font-black text-red-600";
+          msg.textContent = "قريب! جرّبي بطاقة أخرى 🔁";
+          zone.appendChild(msg);
+          setTimeout(()=>msg.remove(), 900);
+        }
+      });
+    });
+  }
+
+  // ===== 2) لعبة مسار الدم =====
+  const correctPath = ["القلب","الرئتان","القلب","الجسم","العودة للقلب"];
+  const pathCards = [
+    "القلب","الرئتان","الجسم","العودة للقلب","القلب"
+  ];
+
+  function renderPath(){
+    // bank
+    const bank = $("pathBank");
+    bank.innerHTML = "";
+    const shuffled = [...pathCards].sort(()=>Math.random()-0.5);
+
+    shuffled.forEach(txt=>{
+      const b = document.createElement("button");
+      b.className = "px-3 py-2 rounded-xl bg-white border border-violet-100 shadow-sm font-extrabold hover:shadow transition";
+      b.textContent = txt;
+      b.addEventListener("click",()=>placePath(txt, b));
+      bank.appendChild(b);
+    });
+
+    // slots
+    const slots = $("pathSlots");
+    slots.innerHTML = "";
+    for(let i=0;i<5;i++){
+      const s = document.createElement("div");
+      s.className = "path-slot rounded-2xl border-2 border-dashed border-violet-200 bg-white/70 p-3 min-h-[52px] flex items-center justify-between";
+      s.dataset.index = i;
+      s.innerHTML = `
+        <div class="font-black text-slate-500">المكان ${i+1}</div>
+        <div class="picked font-extrabold text-violet-900"></div>
+        <button class="clear text-xs font-black text-slate-600 hover:text-red-600">مسح</button>
+      `;
+      s.querySelector(".clear").addEventListener("click",()=>{
+        s.querySelector(".picked").textContent = "";
+        s.classList.remove("border-emerald-300","border-red-300");
+      });
+      slots.appendChild(s);
+    }
+
+    $("pathMsg").textContent = "";
+  }
+
+  function placePath(txt, btn){
+    const slot = [...document.querySelectorAll(".path-slot")]
+      .find(s=>!s.querySelector(".picked").textContent);
+    if(!slot) return;
+    slot.querySelector(".picked").textContent = txt;
+    // disable that button once used
+    btn.disabled = true;
+    btn.classList.add("opacity-50","cursor-not-allowed");
+  }
+
+  function checkPath(){
+    const picks = [...document.querySelectorAll(".path-slot .picked")].map(x=>x.textContent.trim());
+    if(picks.some(x=>!x)){
+      $("pathMsg").className = "mt-3 font-extrabold text-amber-700";
+      $("pathMsg").textContent = "كمّلي جميع الأماكن أولًا 🧩";
+      return;
+    }
+    const ok = picks.every((v,i)=>v===correctPath[i]);
+    document.querySelectorAll(".path-slot").forEach((s,i)=>{
+      s.classList.remove("border-emerald-300","border-red-300");
+      s.classList.add(ok ? "border-emerald-300" : "border-red-300");
+    });
+    if(ok){
+      $("pathMsg").className = "mt-3 font-extrabold text-emerald-700";
+      $("pathMsg").textContent = "ممتاز! المسار صحيح ✅🫀";
+      addScore(2);
+      confettiBurst();
+    }else{
+      $("pathMsg").className = "mt-3 font-extrabold text-red-600";
+      $("pathMsg").textContent = "حاولي مرة أخرى 🔁 (تذكري: قلب → رئتان → قلب → جسم → عودة)";
+    }
+  }
+
+  // ===== 3) اختبار سريع =====
+  const quizData = [
+    {
+      q:"ما وظيفة القلب؟",
+      a:["ينتج الأكسجين","يضخ الدم في الجسم","يهضم الطعام","يُنتِج العظام"],
+      c:1
+    },
+    {
+      q:"أي الأوعية تعيد الدم إلى القلب؟",
+      a:["الشرايين","الشعيرات","الأوردة","القصبات"],
+      c:2
+    },
+    {
+      q:"أين يحدث تبادل الأكسجين وثاني أكسيد الكربون مع الدم؟",
+      a:["في الرئتين","في الأسنان","في المعدة","في الجلد فقط"],
+      c:0
+    },
+    {
+      q:"الشعيرات الدموية هي…",
+      a:["أوعية كبيرة جدًا","شبكة دقيقة للتبادل مع الخلايا","عظام صغيرة","هواء داخل الجسم"],
+      c:1
+    }
+  ];
+
+  function renderQuiz(){
+    const wrap = $("quiz");
+    wrap.innerHTML = "";
+    quizData.forEach((it, idx)=>{
+      const card = document.createElement("div");
+      card.className = "rounded-3xl bg-white/70 border border-violet-100 p-4";
+      card.innerHTML = `
+        <div class="font-black text-violet-900 mb-2">${idx+1}) ${it.q}</div>
+        <div class="grid sm:grid-cols-2 gap-2">
+          ${it.a.map((opt,i)=>`
+            <label class="flex items-center gap-2 p-2 rounded-2xl border border-violet-100 bg-white hover:shadow-sm transition cursor-pointer">
+              <input type="radio" name="q${idx}" value="${i}" />
+              <span class="font-extrabold text-slate-700">${opt}</span>
+            </label>
+          `).join("")}
+        </div>
+      `;
+      wrap.appendChild(card);
+    });
+    $("quizMsg").textContent = "";
+  }
+
+  function submitQuiz(){
+    let correct = 0;
+    quizData.forEach((it, idx)=>{
+      const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
+      if(chosen && Number(chosen.value)===it.c) correct++;
+    });
+    const total = quizData.length;
+    const msg = $("quizMsg");
+    if(correct===total){
+      msg.className = "mt-3 font-extrabold text-emerald-700";
+      msg.textContent = `أسطورة! كل إجاباتك صحيحة ✅ (${correct}/${total})`;
+      addScore(3);
+      confettiBurst();
+    }else{
+      msg.className = "mt-3 font-extrabold text-amber-700";
+      msg.textContent = `جيد جدًا 🌟 نتيجتك: (${correct}/${total}) — جرّبي مرة ثانية لتحصلي على نجوم أكثر.`;
+      addScore(1);
+    }
+  }
+
+  // ===== إعادة الكل =====
+  function resetAll(){
+    score = 0; $("score").textContent = "0";
+    renderMatch();
+    renderPath();
+    renderQuiz();
+    $("pathMsg").textContent = "";
+    $("quizMsg").textContent = "";
+  }
+
+  // ===== تشغيل =====
+  $("resetBtn").addEventListener("click", resetAll);
+  $("checkPath").addEventListener("click", checkPath);
+  $("resetPath").addEventListener("click", renderPath);
+  $("submitQuiz").addEventListener("click", submitQuiz);
+
+  resetAll();
+</script>
+</body>
+</html>
